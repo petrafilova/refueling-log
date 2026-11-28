@@ -1,4 +1,6 @@
-import 'dotenv/config';
+import { config } from 'dotenv';
+
+config();
 
 import { app } from './app';
 import User from './models/database/user';
@@ -11,14 +13,14 @@ const port = process.env.PORT || 3000;
         await sequelize.sync();
         await User.findOrCreate({
             where: {
-                username: 'test',
+                username: 'test'
             },
             defaults: {
                 username: 'test',
                 password: 'Test1234',
                 email: 'email@email.email',
-                confirmed: true,
-            },
+                confirmed: true
+            }
         });
     }
 

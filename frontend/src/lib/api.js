@@ -1,4 +1,4 @@
-const baseUrl = window.env.baseApiUrl;
+const baseUrl = '/api';
 
 export const register = async (regData) => {
     try {
