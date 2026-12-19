@@ -12,6 +12,7 @@ import statsRoutes from './routes/stats';
 import expenseLogRoutes from './routes/expensesLog';
 import expenseTypeRoutes from './routes/expensesType';
 import authRoutes from './routes/auth';
+import exportRoutes from './routes/export';
 import hasError from './middleware/has-error';
 import CustomError from './models/customError';
 import { CUSTOM_ERROR_CODES } from './models/errorCodes';
@@ -62,6 +63,7 @@ router.use('/expenseLog', expenseLogRoutes);
 router.use('/expenseType', expenseTypeRoutes);
 router.use('/stats', statsRoutes);
 router.use('/auth', authRoutes);
+router.use('/export', exportRoutes);
 router.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openapiFile));
 router.get('/api-docs/openapi.json', (req, res) => res.json(openapiFile));
 
