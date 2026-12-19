@@ -780,3 +780,27 @@ export const vehicleFuelConsumptionStatistic = async (vehicleId, display) => {
     }
     return false;
 };
+export const exportData = async () => {
+    try {
+        const response = await fetch(`${baseUrl}/export`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${localStorage.getItem('token')}`,
+            },
+        });
+        if (!response.ok) {
+            const data = await response.json();
+            throw new Error(data.code);
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'car-log-backup.json';
+        link.click();
+        URL.revokeObjectURL(url);
+        return true;
+    } catch (err) {
+        alert(`Nastala chyba pri exporte dát. ${err.message}`);
+    }
+    return false;
+};
